@@ -8,7 +8,7 @@ plt.rcParams.update({"font.size": 9, "axes.labelsize": 9, "axes.titlesize": 9, "
                      "axes.titlelocation": "left", "pdf.fonttype": 42, "savefig.bbox": "tight", "savefig.dpi": 400})
 W, FOCAL, BLUE, GREY = 5.0, "#c0392b", "#4a6fa5", "#8c8c8c"
 
-# Figure 1: RMSE of the three estimators against n (cgf_estimation.ipynb, Tables 3.5-3.7)
+# Figure 1: RMSE of the three estimators against n (cgf_estimation.ipynb, Table 3)
 NS = np.array([250, 500, 1000, 3000, 5000])
 RM = {"MPL": {"w1": [0.1494,0.1140,0.0843,0.0490,0.0395], "w3": [0.2210,0.1900,0.1526,0.0985,0.0821], "theta3": [11.2534,9.9619,8.0009,4.0138,3.1771],
               "rho_S": [0.0452,0.0321,0.0221,0.0137,0.0095], "lambda_L": [0.0956,0.0744,0.0552,0.0315,0.0249], "lambda_U": [0.1040,0.0794,0.0592,0.0350,0.0272]},
