@@ -10,16 +10,16 @@ W, FOCAL, BLUE, GREY = 5.0, "#c0392b", "#4a6fa5", "#8c8c8c"
 
 # Figure 1: RMSE of the three estimators against n (cgf_estimation.ipynb, Table 3)
 NS = np.array([250, 500, 1000, 3000, 5000])
-RM = {"MPL": {"w1": [0.1494,0.1140,0.0843,0.0490,0.0395], "w3": [0.2210,0.1900,0.1526,0.0985,0.0821], "theta3": [11.2534,9.9619,8.0009,4.0138,3.1771],
+RM = {"MPL": {"w1": [0.1494,0.1140,0.0843,0.0490,0.0395], "w2": [0.2074,0.1604,0.1252,0.0778,0.0629], "w3": [0.2210,0.1900,0.1526,0.0985,0.0821], "theta1": [3.9973,2.5481,0.6327,0.2889,0.2209], "theta2": [2.7573,0.8409,0.8153,0.1218,0.1010], "theta3": [11.2534,9.9619,8.0009,4.0138,3.1771],
               "rho_S": [0.0452,0.0321,0.0221,0.0137,0.0095], "lambda_L": [0.0956,0.0744,0.0552,0.0315,0.0249], "lambda_U": [0.1040,0.0794,0.0592,0.0350,0.0272]},
-      "LS":  {"w1": [0.1710,0.1376,0.1017,0.0641,0.0507], "w3": [0.2307,0.2107,0.1722,0.1290,0.1018], "theta3": [8.6344,8.0554,5.6515,3.6957,2.0096],
+      "LS":  {"w1": [0.1710,0.1376,0.1017,0.0641,0.0507], "w2": [0.2245,0.1791,0.1368,0.0998,0.0767], "w3": [0.2307,0.2107,0.1722,0.1290,0.1018], "theta1": [1.1762,1.4038,0.7323,0.3963,0.3285], "theta2": [1.1592,0.3391,0.2504,0.1393,0.1162], "theta3": [8.6344,8.0554,5.6515,3.6957,2.0096],
               "rho_S": [0.0489,0.0339,0.0228,0.0139,0.0096], "lambda_L": [0.1105,0.0861,0.0651,0.0399,0.0322], "lambda_U": [0.1247,0.0948,0.0681,0.0445,0.0343]},
-      "MM":  {"w1": [0.2311,0.1887,0.1517,0.1163,0.0902], "w3": [0.3898,0.3514,0.3114,0.2512,0.1969], "theta3": [17.1954,18.0325,16.6125,15.3603,12.4536],
+      "MM":  {"w1": [0.2311,0.1887,0.1517,0.1163,0.0902], "w2": [0.3439,0.2882,0.2434,0.1827,0.1485], "w3": [0.3898,0.3514,0.3114,0.2512,0.1969], "theta1": [6.2777,4.6231,3.2459,2.3122,0.7770], "theta2": [4.1276,3.5381,2.0365,0.8833,0.2111], "theta3": [17.1954,18.0325,16.6125,15.3603,12.4536],
               "rho_S": [0.0485,0.0338,0.0229,0.0140,0.0097], "lambda_L": [0.1526,0.1287,0.1046,0.0772,0.0625], "lambda_U": [0.1826,0.1542,0.1297,0.0968,0.0767]}}
-LAB = {"w1": r"$w_1$", "w3": r"$w_3$", "theta3": r"$\theta_3$", "rho_S": r"$\rho_S$", "lambda_L": r"$\lambda_L$", "lambda_U": r"$\lambda_U$"}
+LAB = {"w1": r"$w_1$", "w2": r"$w_2$", "w3": r"$w_3$", "theta1": r"$\theta_1$", "theta2": r"$\theta_2$", "theta3": r"$\theta_3$", "rho_S": r"$\rho_S$", "lambda_L": r"$\lambda_L$", "lambda_U": r"$\lambda_U$"}
 STY = {"MPL": dict(color=FOCAL, marker="o", lw=1.6), "LS": dict(color=BLUE, marker="s", lw=1.1), "MM": dict(color=GREY, marker="^", lw=1.1)}
 NAMES = {"MPL": "Max. pseudo-likelihood", "LS": "Least squares", "MM": "Method of moments"}
-fig, axs = plt.subplots(2, 3, figsize=(W, 3.6), sharex=True)
+fig, axs = plt.subplots(3, 3, figsize=(W, 5.3), sharex=True)
 for ax, q in zip(axs.flat, LAB):
     for m in ("MM", "LS", "MPL"):
         ax.plot(NS, RM[m][q], ms=3.5, label=NAMES[m], **STY[m])
@@ -29,11 +29,11 @@ for ax, q in zip(axs.flat, LAB):
     ax.set_title(LAB[q]); ax.margins(0.06)
     lo, hi = ax.get_ylim(); ticks = [t for t in (0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20) if lo <= t <= hi]
     ax.set_yticks(ticks); ax.set_yticklabels([f"{t:g}" for t in ticks])
-for ax in axs[1]: ax.set_xlabel("Sample size $n$")
+for ax in axs[2]: ax.set_xlabel("Sample size $n$")
 for ax in axs[:, 0]: ax.set_ylabel("RMSE")
 h, l = axs[0, 0].get_legend_handles_labels()
 fig.legend(h[::-1], l[::-1], loc="lower center", ncol=3, bbox_to_anchor=(0.5, 1.0))
-fig.tight_layout(w_pad=0.6, h_pad=0.6); fig.savefig("fig_sim_rmse.pdf"); plt.show()
+fig.tight_layout(w_pad=0.6, h_pad=0.8); fig.savefig("fig_sim_rmse.pdf"); plt.show()
 
 # Figure 2: pseudo-observations of the filtered residuals
 fig, axs = plt.subplots(1, 2, figsize=(W, 2.65))
