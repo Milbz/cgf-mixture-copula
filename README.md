@@ -11,7 +11,7 @@ The mixture is C = w1·C_Clayton + w2·C_Gumbel + w3·C_Frank, with nonnegative 
 | `cgf_dependence.ipynb` | Section 3: Spearman's rho, Kendall's tau, Blomqvist's beta, Gini's gamma, the tail dependence coefficients, and the check that the mixture is not Archimedean |
 | `cgf_range.ipynb` | Table 2: attainable range of the measures of concordance |
 | `cgf_estimation.ipynb` | Section 4, Tables 3–5 and Figure 1: simulation study of the maximum pseudo-likelihood, least squares and method-of-moments estimators (R = 1000, n = 250 to 5000) |
-| `cgf_robustness.ipynb` | Section 5, Tables 6–10: AR(1)–GARCH(1,1)-t filtering with Ljung–Box tests, fits of 11 copulas, Cramér–von Mises goodness-of-fit test with parametric bootstrap (B = 1000), bootstrap confidence intervals, least squares check, and error-based criteria with 10-fold cross-validation |
+| `cgf_robustness.ipynb` | Section 5, Tables 6–10: AR(1)–GARCH(1,1)-t filtering with Ljung–Box tests, fits of 11 copulas, Cramér–von Mises goodness-of-fit test with parametric bootstrap (B = 1000), bootstrap confidence intervals, least squares check, error-based criteria with 10-fold cross-validation, and Kolmogorov–Smirnov tests of the standardized residuals (Section 11) |
 | `cgf_article_figures.py` | Figures 1–4. Run `%run -i cgf_article_figures.py` inside `cgf_robustness.ipynb` after its Sections 1–5 |
 
 Run the notebooks in the order listed. In `cgf_robustness.ipynb`, set `QUICK = False` for the full run reported in the article.
